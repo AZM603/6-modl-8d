@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <form id="loginForm">
+        <input type="text" id="userId" placeholder="ID">
+        <input type="password" id="password" placeholder="Parol">
+        <button type="submit">Подтвердить</button>
+        <p id="message"></p>
+    </form>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const enteredId = document.getElementById('userId').value.trim();
+            const enteredPassword = document.getElementById('password').value.trim();
+            const message = document.getElementById('message');
+
+            const users = [
+                { id: "1300677", password: "1300677" },
+                { id: "admin", password: "admin123" },
+                { id: "mars", password: "it2025" }
+            ];
+
+            const isValidUser = users.some(user =>
+                user.id === enteredId && user.password === enteredPassword
+            );
+
+            if (isValidUser) {
+                window.location.href = "index2.html";
+            } else {
+                message.textContent = "ID yoki parol noto‘g‘ri!";
+                message.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>
